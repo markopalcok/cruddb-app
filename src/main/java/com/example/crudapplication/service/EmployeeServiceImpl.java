@@ -21,7 +21,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public List<Employee> findAll() {
-        return this.employeeRepository.findAll();
+        return this.employeeRepository.findAllByOrderByLastNameAsc();
     }
 
     @Override
@@ -42,8 +42,8 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public Employee save(final Employee theEmployee) {
-        return this.employeeRepository.save(theEmployee);
+    public void save(final Employee theEmployee) {
+        this.employeeRepository.save(theEmployee);
     }
 
     @Override

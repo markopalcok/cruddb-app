@@ -17,20 +17,20 @@
         <div class="card-body p-3">
             <h3 class="mb-3 text-center">Add Employee</h3>
 
-            <form>
+            <form action="#" th:action="@{processEmployeeForm}" th:object="${employee}" method="POST">
                 <div class="mb-2">
                     <label for="firstName" class="form-label small">First Name</label>
-                    <input type="text" class="form-control form-control-sm" id="firstName" placeholder="Enter first name" required>
+                    <input type="text" th:field="${employee.firstName}" class="form-control form-control-sm" id="firstName" placeholder="Enter first name" required>
                 </div>
 
                 <div class="mb-2">
                     <label for="lastName" class="form-label small">Last Name</label>
-                    <input type="text" class="form-control form-control-sm" id="lastName" placeholder="Enter last name" required>
+                    <input type="text" th:field="${employee.lastName}" class="form-control form-control-sm" id="lastName" placeholder="Enter last name" required>
                 </div>
 
                 <div class="mb-2">
                     <label for="email" class="form-label small">Email address</label>
-                    <input type="email" class="form-control form-control-sm" id="email" placeholder="Enter email" required>
+                    <input type="email" th:field="${employee.email}" class="form-control form-control-sm" id="email" placeholder="Enter email" required>
                 </div>
 
                 <div class="d-grid">

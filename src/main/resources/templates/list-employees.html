@@ -24,6 +24,7 @@
                 <th>First name</th>
                 <th>Last name</th>
                 <th>Email</th>
+                <th>Action</th>
             </tr>
         </thead>
 
@@ -32,6 +33,10 @@
                 <td th:text="${temp.firstName}"></td>
                 <td th:text="${temp.lastName}"></td>
                 <td th:text="${temp.email}"></td>
+                <td><a th:href="@{/employees/updateEmployeeForm(id=${temp.id})}" class="btn btn-primary">Update</a>
+                    <a th:href="@{/employees/deleteEmployee(id=${temp.id})}" class="btn btn-danger brn-sm" onclick="if (!(confirm('Are you sure you want to delete this employee?'))) return false">Delete</a>
+                </td>
+
             </tr>
         </tbody>
 
