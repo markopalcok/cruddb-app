@@ -2,14 +2,9 @@ package com.example.crudapplication.controller;
 
 import java.util.List;
 
-import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.WebDataBinder;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -42,7 +37,7 @@ public class EmployeeController {
     @GetMapping("/addEmployeeForm")
     public String addEmployeeForm(final Model model) {
 
-        Employee employee = new Employee();
+        final Employee employee = new Employee();
 
         model.addAttribute("employee", employee);
 
@@ -50,7 +45,7 @@ public class EmployeeController {
     }
 
     @PostMapping("/processEmployeeForm")
-    public String processEmployeeForm(@ModelAttribute("employee") Employee employee) {
+    public String processEmployeeForm(@ModelAttribute("employee") final Employee employee) {
 
         this.employeeService.save(employee);
 
@@ -60,7 +55,7 @@ public class EmployeeController {
     @GetMapping("/updateEmployeeForm")
     public String updateEmployee(@RequestParam("id") final int id, final Model model){
 
-        Employee employee = this.employeeService.findById(id);
+        final Employee employee = this.employeeService.findById(id);
 
         model.addAttribute("employee", employee);
 
